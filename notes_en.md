@@ -133,6 +133,8 @@ The measure used here, with denominator \(n-1\), is the
 For independent, identically distributed observations with finite variance,
 it is an unbiased estimator of the population variance; it has \(n-1\) degrees of freedom.
 The version with denominator \(n\) is the uncorrected sample variance.
+Both measure variance. Keep track of the denominator and what the measure is
+intended to estimate.
 
 #### Standard deviation (SD)
 
@@ -207,7 +209,7 @@ In finite models with equally likely outcomes, 0 corresponds to an impossible
 event and 1 to a certain event. In a continuous distribution, the probability
 of a particular value may be 0 without that value being impossible.
 
-Probability can be expressed mathematically as follows:
+For a finite set of equally likely elementary outcomes, classical probability is:
 
 \[
 P=\frac{\text{number of favourable outcomes}}{\text{total number of outcomes}}
@@ -306,7 +308,7 @@ The sampling distribution of the sample mean shows how sample means would vary
 across repeated samples.
 :::
 
-Sampling distribution illustration — falling dots: <https://www.esci-dances.thenewstatistics.com/>
+Illustrating the sampling distribution with a [repeated-sampling simulation](https://www.esci-dances.thenewstatistics.com/).
 
 ### 5.2. Standard error (SE)
 
@@ -362,8 +364,8 @@ This does not mean that the data themselves become normally distributed.
 The theorem concerns the distribution of sample means.
 
 There is no universal sample size, such as \(n=30\), that guarantees an adequate
-normal approximation for every population; however, once a certain sample size,
-such as \(n=30\), is reached, normality of the sampling distribution may be assumed.
+normal approximation for every population. The sample size needed depends on
+distribution shape; strong skewness and extreme values may require a larger sample.
 
 <!-- section: s6 -->
 
@@ -444,9 +446,11 @@ NHST does not directly calculate the probability that \(H_0\) or \(H_1\) is true
 
 ### 7.1. Test statistic
 
-A test statistic (e.g. a t-value, z-value, or Pearson's r) expresses how far
-the observed estimate differs from the value specified by the null hypothesis
-(the hypothesised value), relative to the uncertainty of the estimate.
+A **test statistic** is a quantity calculated from a sample to test a statistical
+hypothesis. In z-tests and t-tests, the difference between an estimate and its
+null-hypothesis value is divided by its standard error. The expression below
+applies to these standardised differences, not to every test statistic.
+Pearson's r, for example, is not itself such a standard-error ratio.
 
 ::: formula
 \[
@@ -528,13 +532,11 @@ and the statistical model are correct, of obtaining a test statistic equal to
 or more extreme than the observed value, in the direction or directions
 specified by the test.
 
-In other words:
-
-The **p-value** is the probability of obtaining the observed test statistic,
-or a more extreme value, assuming that the null hypothesis is true.
+How likely is a result at least this extreme if the null hypothesis and the
+model assumptions hold?
 
 A small p-value means that the observed result would be relatively unusual
-under the null model (assuming the null hypothesis is true).
+under the null model, which includes both the null hypothesis and the test assumptions.
 
 ### 8.2. What does the p-value not mean?
 
@@ -556,8 +558,8 @@ A common choice is \(\alpha=0.05\).
 | 0.051 | Do not reject \(H_0\) |
 | 0.300 | Do not reject \(H_0\) |
 
-The 0.05 threshold is a convention. \(p=0.049\) and \(p=0.051\)
-represent very similar evidence, even though their conventional classifications differ.
+The 0.05 threshold is a convention. Results with \(p=0.049\) and \(p=0.051\)
+are substantively similar, even though the threshold leads to different decisions.
 
 ### 8.4. Decisions about the alternative hypothesis
 
@@ -842,8 +844,8 @@ The Hungarian terms **hatásméret** and **hatásnagyság** both mean **effect s
 
 Statistical significance is not the same as the size or practical importance of an effect.
 
-In a large sample, even a very small effect may be significant.
-In a small sample, a substantial effect may remain non-significant.
+In a large sample, even a very small effect may be statistically significant.
+In a small sample, a practically important effect may fail to reach statistical significance.
 
 ### 11.1. Cohen's d
 
@@ -965,11 +967,14 @@ the psychological importance of the effect into account.
 | Concept | Definition |
 | --- | --- |
 | Mean | The arithmetic mean of the observations. |
-| Median | The middle value of the ordered data. |
+| Median | The middle value of the ordered data. With an even number of observations, take the mean of the two middle values. |
 | Mode | The most frequently occurring value. |
-| Variance | The squared deviation from the mean. |
-| Standard deviation | The average deviation from the mean. |
-| Probability | The number of favourable outcomes divided by the total number of outcomes. The long-run relative frequency of an event, between 0 and 1. |
+| Variance | A measure of dispersion based on squared deviations from the mean. Uncorrected sample variance divides their sum by n; corrected sample variance divides it by n−1. |
+| Standard deviation | The square root of variance, expressing dispersion in the original units. It is not the simple average of absolute deviations. |
+| Interquartile range (IQR) | The difference between the upper and lower quartiles, \(Q_3-Q_1\). |
+| Skewness | A measure of distribution asymmetry. |
+| Kurtosis | A measure of distribution shape. JASP reports corrected excess kurtosis, with a reference value of 0 for the normal distribution. |
+| Probability | A number from 0 to 1 assigned to an event within a model. The favourable-to-total outcome count applies to finite, equally likely elementary outcomes. |
 | Normal distribution | A symmetric, bell-shaped distribution. |
 | z-score | Deviation from the mean in standard deviation units. |
 | Sampling distribution | The distribution of a statistic across repeated samples. |
@@ -978,14 +983,36 @@ the psychological importance of the effect into account.
 | \(H_1\) | The alternative hypothesis. |
 | t-value | The difference between the estimated and hypothesised values, standardised by its standard error. |
 | t-distribution | The reference distribution for t-tests. |
-| Degrees of freedom | The number of elements that can vary freely within a system, e.g. n−1. |
-| p-value | The probability of obtaining this test statistic or a more extreme value, assuming that the null hypothesis is true. |
+| Degrees of freedom | Information available after accounting for estimates and constraints; n−1 in the one-sample t-test, for example. |
+| p-value | The probability of obtaining a test statistic at least as extreme as the observed value, assuming the null hypothesis and model assumptions hold. |
 | Significance level | The upper bound fixed in advance for the probability of a Type I error (\(\alpha\)); the decision threshold compared with the p-value. |
 | Type I error | Rejecting a true \(H_0\). |
 | Type II error | Failing to reject a false \(H_0\). |
 | Power of a test (statistical power) | The probability of rejecting \(H_0\) for a specified effect size, sample size, and \(\alpha\); \(1-\beta\). |
-| Effect size | A numerical (usually standardised) description of the magnitude of an effect. |
-| Confidence interval | The range within which the population mean falls with a specified degree of precision (e.g. 95%). |
+| Effect size | A numerical description of the magnitude of a difference or association; it may be in original units or standardised. |
+| Confidence interval | An interval estimate calculated by a procedure with a specified long-run coverage. The 95% refers to the procedure, not the probability of a fixed parameter. |
+| Covariance | Describes how deviations of two variables from their means vary together; depends on measurement units. |
+| Correlation coefficient | Pearson's r is covariance standardised by the two standard deviations, ranging from −1 to +1. |
+| Outcome (dependent variable) | The variable whose values or distribution the model describes. |
+| Predictor | A variable used to describe or predict an outcome. |
+| Intercept | The model's expected Y when numerical predictors are zero and factors take the reference values implied by their coding. |
+| Slope | The estimated change in mean Y per unit difference in X; with interactions it can depend on other predictor values. |
+| Regression coefficient | An estimated or population parameter of a regression model. |
+| Residual | The observed value minus its fitted value: \(e_i=y_i-\hat{y}_i\). |
+| Error term | The unobserved deviation from the conditional expectation in the population model. |
+| R-squared | The proportion of sample outcome variation accounted for by an ordinary least-squares model with an intercept. |
+| Homogeneity of variances | Equal population variances across the groups or cells being studied. |
+| Homoscedasticity | Constant conditional error variance in regression. |
+| Heteroscedasticity | Nonconstant conditional error variance. |
+| Multicollinearity | Strong linear relationships among predictors that make individual coefficient estimation difficult. |
+| Factor and level | A categorical explanatory variable and one of its categories. |
+| Main effect | A factor difference averaged over other factors using specified weights. |
+| Interaction | A difference or slope associated with one predictor depends on another predictor. |
+| Sphericity | Equal variances of difference scores for all pairs of within-subject conditions. |
+| Fixed effect | A parameter describing a population-average relationship in a mixed model. |
+| Random effect | A model component describing differences between people or groups. |
+| Random intercept | A person's or group's deviation from the population reference level. |
+| Random slope | A person's or group's deviation from the population-average slope. |
 
 <!-- section: s15 -->
 
@@ -1000,6 +1027,412 @@ Answer the questions, then click “Check answers”.
 {{widget:resetBtn}}
 
 {{widget:quizScore}}
+
+<!-- section: s16 -->
+
+## 16. Pearson correlation
+
+### 16.1. Before correlation: covariance
+
+**Covariance** describes how two variables' deviations from their means vary
+together. For each person, subtract the mean of X from their X-value and the
+mean of Y from their Y-value, then multiply the two deviations.
+
+- If both values are above their own means, or both are below, the product is positive.
+- If one value is above its own mean and the other below, the product is negative.
+- Summing the products across all pairs shows which pattern dominates.
+
+The corrected sample covariance, for at least two pairs, is:
+
+::: formula
+\[
+s_{XY}=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})
+\]
+:::
+
+Positive covariance indicates a positive linear association; negative covariance
+indicates a negative one. Zero covariance indicates no linear association,
+but a curved relationship may still exist.
+
+::: example
+**Simple calculation:** Three people study for 1, 2, and 3 hours and score
+50, 60, and 70. The means are 2 hours and 60 points.
+The deviation products are \((-1)(-10)=10\), \(0\cdot0=0\), and \(1\cdot10=10\).
+Thus \(s_{XY}=(10+0+10)/(3-1)=10\) hour·points.
+:::
+
+The magnitude of covariance depends on measurement units: converting hours
+to minutes multiplies it by 60, even though the relationship is no stronger.
+Therefore, comparing covariance magnitudes alone is not a useful way to compare
+the strength of associations between different pairs of variables.
+
+### 16.2. From covariance to Pearson correlation
+
+The **Pearson correlation coefficient**, \(r\), describes the **direction and
+strength of the linear association** between two numerical variables.
+Each person contributes a matched pair of values. For example:
+are students' weekly working hours associated with their stress scores?
+
+Divide covariance by the product of the two corrected sample standard deviations
+to remove dependence on measurement units:
+
+::: formula
+\[
+r=\frac{s_{XY}}{s_Xs_Y}
+\]
+:::
+
+In the calculation above, \(s_X=1\) hour and \(s_Y=10\) points, so
+\(r=10/(1\cdot10)=1\): the three illustrative pairs lie on a straight line.
+Both variables must have a standard deviation greater than zero.
+Substituting the formulas for covariance and the standard deviations gives:
+
+::: formula
+\[
+r=\frac{\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}
+{\sqrt{\sum_{i=1}^{n}(x_i-\bar{x})^2\sum_{i=1}^{n}(y_i-\bar{y})^2}}
+\]
+:::
+
+| Value | Interpretation |
+| --- | --- |
+| \(r>0\) | Larger X-values tend to accompany larger Y-values. |
+| \(r<0\) | Larger X-values tend to accompany smaller Y-values. |
+| \(r=0\) | No linear association; a curved relationship may still exist. |
+| \(r=-1\) or \(r=1\) | A perfect negative or positive linear association. |
+
+The coefficient is a unitless number between −1 and +1.
+Its absolute value indicates strength. Judge practical importance in relation
+to values typical of the research field and the reliability of the measurements.
+
+::: example
+**Illustrative example:** Sleep duration and stress have a correlation of \(r=-0.40\).
+People who sleep more tend to have lower stress scores. This does not mean
+that an hour of sleep reduces stress by 0.40 points: correlation is not
+a slope, and it does not establish causation.
+:::
+
+Normality is not needed to calculate r. However, the classical model for
+the usual small-sample parametric inference assumes a **joint, bivariate normal
+distribution** for the two variables.
+
+### 16.4. Practical workflow and reporting
+
+1. Make a scatterplot and check the data, relationship shape, and independence.
+2. Calculate r, its confidence interval, and the p-value for \(H_0:\rho=0\), where \(\rho\) is the population correlation.
+3. Report the number of pairs, r, the interval, the p-value, and a substantive interpretation. Address multiple testing when testing many correlations.
+
+Methods background: [Pearson correlation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html), [Spearman correlation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html).
+
+<!-- section: s17 -->
+
+## 17. Simple linear regression
+
+### 17.1. Research question and model
+
+We describe the expected value of a numerical **outcome (dependent variable)**, Y,
+using one **predictor (independent variable)**, X. For example, how are weekly
+working hours associated with stress scores? Calling a variable “explanatory”
+does not automatically imply a causal explanation. The term “independent
+variable” does not imply that predictors are statistically independent of one another.
+
+::: formula
+\[
+Y_i=\beta_0+\beta_1X_i+\varepsilon_i,
+\qquad \hat{y}_i=b_0+b_1x_i,
+\qquad e_i=y_i-\hat{y}_i
+\]
+:::
+
+\(\beta_0\) is the population intercept, \(\beta_1\) the slope, and
+\(\varepsilon_i\) the error term. The b's are coefficients estimated from the sample.
+\(e_i\) is a **residual**: the observed value minus the fitted value.
+Ordinary least squares minimises the sum of squared residuals.
+
+::: example
+**Illustrative model:** \(\hat{y}=12+1.8x\), where x is weekly working hours.
+At five hours, the predicted stress score is 21. One additional working hour
+is associated with a predicted score that is 1.8 points higher on average.
+The value 12 is the prediction at X = 0; interpret it substantively only
+if zero is meaningful in the setting studied.
+:::
+
+### 17.2. Assumptions, checks, and responses
+
+| Assumption or diagnostic issue | Check and possible response |
+| --- | --- |
+| Constant error variance: homoscedasticity. | A funnel-shaped residual plot suggests heteroscedasticity. Consider robust standard errors or a justified variance model. |
+| Approximately normal errors for the usual small-sample tests and intervals. | Examine a residual Q–Q plot. With major departures, check model shape and outliers and consider appropriate robust inference. |
+| No observations that determine the result almost single-handedly. | Examine cases with unusual predictor values (high leverage) and cases that strongly influence the estimates, for example using Cook's distance. Document the sensitivity of the results. |
+
+The normality assumption concerns model errors, not X or the entire Y distribution.
+Robust standard errors do not correct an inappropriate model shape or biased sampling.
+
+### 17.3. Reading the results
+
+The sign and size of \(b_1\), its confidence interval, and the test of
+\(H_0:\beta_1=0\) matter more than the p-value alone.
+**R-squared**, \(R^2\), is the proportion of sample variation in Y accounted for
+by the model in an ordinary least-squares fit with an intercept.
+It is not causal explanatory power. With one predictor and an intercept, \(R^2=r^2\).
+
+Background: [least-squares regression](https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm), [fit and residuals](https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd44.htm).
+
+<!-- section: s18 -->
+
+## 18. Multiple linear regression
+
+### 18.1. Several explanatory variables in one model
+
+We use several predictors for one numerical Y. For example, we describe stress
+scores using working hours, sleep duration, and social support.
+This is still a model of a single outcome; it is not the same as a multivariate
+procedure analysing several outcomes jointly.
+
+::: formula
+\[
+Y_i=\beta_0+\beta_1X_{1i}+\beta_2X_{2i}+\cdots+\beta_pX_{pi}+\varepsilon_i
+\]
+:::
+
+Each b coefficient indicates the predicted difference in Y associated with
+a one-unit difference in its X, **holding the other predictors in the model constant**.
+This is statistical adjustment, not proof of a causal effect.
+
+::: example
+**Illustrative estimate:** The coefficient for working hours is 1.2.
+At the same sleep duration and social support, one additional weekly working hour
+is associated with a predicted stress score 1.2 points higher.
+This may differ from the association between working hours and stress considered alone.
+:::
+
+Categorical predictors are also possible: for a three-category variable,
+we might use two **indicator variables** alongside an intercept and choose
+a reference category. Category codes do not automatically form a meaningful numerical scale.
+
+### 18.2. Assumptions and violations
+
+The simple-regression checks concerning model shape, errors, and influential
+cases still apply, but relationships must be examined after adjusting for
+the other predictors.
+
+| Additional issue | Meaning and possible response |
+| --- | --- |
+| Strong multicollinearity. | Highly related predictors can produce unstable b's and wide intervals. Examine the variance inflation factor (VIF) and the meaning of the variables; do not delete variables mechanically using a single cut-off. |
+| Too many parameters and overfitting. | A model may learn sample noise. Choose theoretically justified predictors and use a separate test set or suitable cross-validation for prediction. |
+| Omitted variables and unjustified controls. | “Controlling for everything” does not guarantee unbiased results. Let the research question and causal assumptions guide model specification. |
+
+An \(X_1X_2\) product term can model an **interaction**: the association of one X
+with Y may depend on the other X. Include the corresponding lower-order terms
+as well; a coefficient is then not an average slope applicable in every situation.
+
+<!-- section: s19 -->
+
+## 19. One-way analysis of variance (ANOVA)
+
+### 19.1. Comparing means
+
+We compare the mean of a numerical outcome across the **levels** of one categorical
+**factor**, usually in at least three independent groups. For example:
+do exam scores differ across three study methods?
+It can also be used with two groups; in the equal-variance case, the F-test
+is equivalent to the two-sided independent-samples t-test.
+
+::: formula
+\[
+H_0:\mu_1=\mu_2=\cdots=\mu_k,
+\qquad F=\frac{MS_{\mathrm{between}}}{MS_{\mathrm{within}}}
+\]
+:::
+
+MS is a sum of squares divided by its associated degrees of freedom.
+For the classical test, \(df_1=k-1\) and \(df_2=N-k\).
+F compares between-group differences with within-group variation.
+A significant result indicates that **not all population means are equal**;
+it does not identify which groups differ.
+
+::: example
+**Illustrative means:** independent study 62, small-group study 70,
+individual tutoring 74 points. These numbers alone cannot establish significance:
+sample sizes and within-group variability also matter.
+:::
+
+### 19.2. Assumptions and violations
+
+| Issue | Practical check and possible response |
+| --- | --- |
+| Independent observations. | Each person belongs to one independent group. Repeated or classroom-clustered data require another model. |
+| Approximately normal errors within groups. | Examine group-specific plots and a residual Q–Q plot. The distribution of Y pooled across groups need not be normal. |
+| Homogeneity of variance in classical ANOVA. | Examine group standard deviations, residuals, and Levene's test. With unequal variances, consider Welch's ANOVA. |
+| No dominant outliers. | Check the data; strong skewness or outliers may call for robust methods or a justified transformation. |
+
+The procedure often tolerates modest non-normality with balanced group sizes.
+This does not remove the need for checks. For ordinal data or major distributional
+departures, the **Kruskal–Wallis test** may be an alternative, but it tests ranks,
+not equality of means in general; interpreting it as a median comparison requires
+additional assumptions about distribution shape.
+
+### 19.3. Follow-up comparisons and reporting
+
+Plan follow-up tests that address the research question. Many uncorrected
+pairwise t-tests increase the risk of Type I errors. Use the Bonferroni correction.
+
+Report F, both degrees of freedom, p, and an effect size such as eta squared
+(\(\eta^2\)).
+For follow-ups, include mean differences, intervals, and adjusted p-values.
+A large F or small p is not itself the magnitude of the effect.
+
+::: formula
+\[
+\eta^2=\frac{SS_{\mathrm{between}}}{SS_{\mathrm{total}}}
+\]
+:::
+
+SS means sum of squares. Here \(\eta^2\) is the share of total sample
+variation attributable to group differences, not a causal proportion.
+
+Background: [NIST — model and assumptions](https://www.itl.nist.gov/div898/handbook/prc/section4/prc432.htm), [Welch's test and the ANOVA table](https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/anova/how-to/one-way-anova/interpret-the-results/all-statistics-and-graphs/analysis-of-variance-table/).
+
+<!-- section: s20 -->
+
+## 20. Factorial ANOVA
+
+### 20.1. Main effects and interactions
+
+We examine the associations of two or more categorical factors with one numerical
+outcome. We first consider a **between-subjects** design: each person belongs
+to just one combination of factor levels, called a **cell**.
+A 2 × 2 study has two factors, each with two levels, giving four cells.
+
+Example: training type (control or active training) and exam workload
+(low or high) in relation to performance.
+A **main effect** describes differences between the levels of one factor,
+averaging over the other factor's levels according to the chosen weighting.
+An **interaction** means that the difference associated with one factor
+depends on the level of the other.
+
+::: example
+**Illustrative cell means:**
+
+| Condition | Low workload | High workload |
+| --- | --- | --- |
+| Control | 50 | 60 |
+| Active training | 65 | 67 |
+
+The training difference is 15 points at low workload and 7 at high workload.
+The difference in differences is 7 − 15 = −8.
+This suggests an interaction pattern, but statistical uncertainty must be assessed separately.
+:::
+
+For two binary factors coded 0/1, the regression form is:
+
+::: formula
+\[
+Y_i=\beta_0+\beta_A A_i+\beta_B B_i+\beta_{AB}A_iB_i+\varepsilon_i
+\]
+:::
+
+The \(A_iB_i\) term represents the interaction. Here \(\beta_A\) is the difference
+at the B = 0 reference condition, not automatically the main effect averaged
+over B. Coefficient meanings depend on coding.
+
+### 20.2. Assumptions and violations
+
+- **Independence:** do not analyse repeated measurements as independent cell observations. Use repeated-measures or mixed models instead.
+- **Normality:** examine model errors or within-cell distributions, not the pooled Y distribution.
+- **Homogeneity of variance:** the classical model assumes a common error variance across cells. With violations, consider a suitable heteroscedastic linear model or robust inference.
+- **Cell sizes and estimability:** empty or very small cells can make some comparisons impossible or imprecise. With unequal cell sizes, specify contrasts, weighting, and the type of sums of squares especially carefully.
+
+Separate Kruskal–Wallis tests for each factor do not replace an interaction test.
+An appropriate alternative must address the full research design and the hypothesis.
+
+### 20.3. Interpretation and reporting
+
+Plot cell means with uncertainty intervals. With interactions, present
+**simple effects**: differences for one factor at specified levels of the other,
+with suitable multiplicity adjustments. A significant difference in one group
+and a non-significant difference in another do not by themselves establish an interaction.
+
+Report the F-tests, degrees of freedom, p-values,
+and effect sizes for main effects and interactions, for example partial
+\(\eta_p^2\). Interpret main effects alongside conditional differences when
+interactions are present: an averaged difference can conceal an important pattern.
+
+Partial \(\eta_p^2=SS_{\mathrm{effect}}/(SS_{\mathrm{effect}}+SS_{\mathrm{error}})\)
+uses the sums of squares for the effect and its associated error.
+It is not the proportion of total variance explained and is not always
+directly comparable across different designs.
+
+Background: [CMU — two-way ANOVA](https://www.stat.cmu.edu/~hseltman/309/Book/chapter11.pdf), [Oslo — factors and cells](https://www.nhm.uio.no/english/research/resources/past/help/twowayanova.html).
+
+<!-- section: s21 -->
+
+## 21. Repeated-measures ANOVA
+
+### 21.1. The same people in several conditions
+
+**Repeated-measures ANOVA** compares a numerical outcome measured in the same
+people at several times or under several conditions. For example:
+does anxiety change before training, immediately after training, and one month later?
+Time is a three-level within-subject factor.
+
+Scores from the same person may be related. This method accounts for that;
+ANOVA treating every score as independent is inappropriate.
+The null hypothesis here states that the three population time-point means are equal.
+
+::: example
+**Illustrative means:** before training 24, after training 19, follow-up 20 points.
+This downward pattern does not establish which time points differ reliably.
+Without a control group, change over time alone does not establish that training caused it.
+:::
+
+### 21.2. Assumptions and violations
+
+| Issue | Meaning and practical response |
+| --- | --- |
+| Independent people and correct matching. | Independence between people is required; within-person dependence is allowed. Check identifiers and time points. |
+| An appropriate error model and approximately normal relevant residuals or differences. | Examine individual trajectories, residuals, and outlying changes. Testing the pooled raw scores for normality is insufficient. |
+| Sphericity with at least three within-subject levels. | The variances of difference scores for every pair of time points are equal. Mauchly's test and the estimated epsilon help assess this. |
+| Handling missing measurements. | The conventional procedure often uses only people with complete records. Examine dropout patterns; a mixed model may be more suitable, but it also has missingness assumptions. |
+
+With a sphericity violation, apply a correction such as **Greenhouse–Geisser**:
+adjust the degrees of freedom and interpret the corrected p-value.
+
+<!-- section: s22 -->
+
+## 22. Linear mixed-effects models
+
+### 22.1. When do we need them?
+
+A **linear mixed-effects model** (linear mixed model, LMM) analyses a numerical
+outcome when observations are not all independent. Examples include repeated
+anxiety measurements within people or pupils within classrooms.
+Many measurements do not represent the same number of independent people.
+
+**Fixed effects** describe average associations in the population of interest.
+**Random effects** model differences between people or groups.
+The term random effect does not mean random assignment to groups.
+
+### 22.2. Random intercepts and slopes
+
+::: formula
+\[
+Y_{ij}=\beta_0+\beta_1t_{ij}+u_{0j}+u_{1j}t_{ij}+\varepsilon_{ij}
+\]
+:::
+
+Here j denotes a person, i a measurement, and t time.
+\(\beta_1\) is the average time slope. The **random intercept** \(u_{0j}\)
+is the person's deviation from the population-average level at the reference time t = 0;
+the **random slope** \(u_{1j}\) is their deviation from the average change.
+A simpler random-intercept-only model omits the \(u_{1j}\) term.
+
+::: example
+**Illustrative interpretation:** The estimated fixed time coefficient is −0.6 points/week.
+According to the model, the score is 0.6 points lower per week on average,
+while starting levels and, in an appropriate model, slopes can differ between people.
+Without a control group, this is still not an isolated training effect.
+:::
 
 <!-- section: takeaways -->
 

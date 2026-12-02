@@ -1,5 +1,34 @@
 # A magyar statisztikai szóhasználat ellenőrzése
 
+## Új átdolgozás – 2026. november 29.
+
+A teljes, 22 fejezetes magyar jegyzet szövegét és fogalomhasználatát
+felülvizsgáltuk. A magyarázatokban és fejezetcímekben a fontos magyar
+szakkifejezések mellett angol megfelelőjük is szerepel. A 14. fejezet
+fogalomtára kibővült, és külön táblázat kapcsolja a magyar elnevezéseket
+a JASP felirataihoz. Az interaktív standardhiba-kalkulátor jelölései is kétnyelvűek.
+
+Példák: tengelymetszet (intercept), meredekség (slope), reziduum (residual),
+magyarázó változó (predictor), főhatás (main effect), interakció (interaction),
+szfericitás (sphericity), fix hatás (fixed effect), véletlen hatás (random effect).
+
+A szóhasználati összevetés forrásai a jegyzet 14.2. alfejezetében találhatók:
+az ELTE, a Debreceni Egyetem és a BME tananyagai, a pszichológushallgatóknak
+készült magyar statisztikai jegyzet, valamint a magyar nyelvű kevertmodell-előadás.
+Az angol feliratokat a JASP hivatalos oldalán elérhető, 2025-ös hallgatói
+útmutatóval is összevetettük. A magyar szinonimák közül nem mindenütt
+egyetlen kizárólagos elnevezés létezik; a bevett változatokat megtartottuk.
+
+Tartalmi pontosítások is történtek: a variancia és szórás meghatározása,
+a klasszikus valószínűségi képlet alkalmazási köre, az n = 30 közelítés
+korlátai, a próbastatisztika általános fogalma, a konfidenciaintervallum
+értelmezése és a véletlen tengelymetszet referencia-időpontja.
+A MAR és MCAR közötti különbséget is tisztáztuk. A megfelelő érdemi
+javítások az angol változatban is megjelentek; a korábban eltávolított
+csúcsossági számítási részt nem állítottuk vissza.
+
+Az alábbi korábbi ellenőrzések történeti feljegyzések.
+
 Ellenőrzés dátuma: 2026. október 27.
 
 **Frissítés – 2026. október 28.:** A csúcsosság részt a kurzushoz igazítottuk:

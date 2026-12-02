@@ -12,22 +12,22 @@
 
 <template id="standard-error">
 <div class="widget">
-<h4>Interaktív standardhiba-kalkulátor</h4>
+<h4>Interaktív standardhiba-kalkulátor (standard error)</h4>
 
 <p>Változtasd a mintaelemszámot és a mintaszórást,
 és figyeld meg, hogyan változik a becsült standard hiba!</p>
 
 <label for="sampleSize">
-Mintaelemszám: <strong id="nLabel">100</strong>
+Mintaelemszám (sample size): <strong id="nLabel">100</strong>
 </label>
 <input id="sampleSize" type="range" min="10" max="400" step="10" value="100">
 
 <label for="sdRange">
-Mintaszórás: <strong id="sdLabel">20</strong>
+Mintaszórás (standard deviation): <strong id="sdLabel">20</strong>
 </label>
 <input id="sdRange" type="range" min="5" max="50" step="1" value="20">
 
-<p>Becsült standard hiba:</p>
+<p>Becsült standard hiba (standard error, SE):</p>
 <output id="seOutput">2,00</output>
 
 <div class="formula" id="seCalculation">
